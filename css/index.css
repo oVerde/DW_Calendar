@@ -1,0 +1,362 @@
+        :root {
+            --sidebar-bg-color: #d4d4d4;
+            --highlight: #EE7575;
+            --white: #ece7e7;
+            --black: #111111;
+            --hover-black: #7a7777;
+
+            --font-titulo: "Prata", serif;
+        }
+
+        body.dark-mode {
+            --sidebar-bg-color: #2a2a2a;
+            --highlight: #EE7575;
+            --white: #1a1a1a;
+            --black: #f8f7f7;
+            --hover-black: #c5bfbf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .prata-regular {
+            font-family: "Prata", serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        body {
+
+            background-color: var(--white);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 80px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            background-color: var(--sidebar-bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .bar {
+            width: 45px;
+            height: 0.5px;
+            background-color: var(--black);
+            margin: 0;
+        }
+
+        .view-button {
+            font-family: var(--font-titulo);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            margin: 10px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .view-button:hover {
+            border-radius: 15px;
+            transform: scale(1.05);
+        }
+
+        .view-button.me {
+            color: var(--white);
+            border-radius: 10px;
+        }
+
+        .add-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--hover-black);
+            color: var(--white);
+            border: none;
+            margin: 10px 0;
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .add-button:hover {
+            background-color: var(--highlight);
+        }
+
+        .dark-mode-button {
+            margin-top: auto;
+            margin-bottom: 10px;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            background-color: #2a2a2a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .dark-mode-button:hover {
+            background-color: var(--highlight);
+            transform: scale(1.05);
+        }
+
+        .calendar-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .calendar-icon:hover {
+            background-color: #333;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--white);
+            transition: 0.7s;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-left: 20px;
+            margin-right: 40px;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .header h1 {
+            margin-left: 5px;
+            margin-right: 5px;
+            font-size: 3rem;
+            font-weight: bold;
+            background-color: var(--highlight);
+            padding: 5px 10px;
+            border-radius: 7px;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 15px;
+        }
+
+        .arrow-button {
+            width: 0;
+            height: 0;
+            cursor: pointer;
+            background-color: transparent;
+            transition: all 0.3s;
+            border: none;
+            border-style: solid;
+            margin-right: 10px;
+        }
+
+        .arrow-button:hover {
+            filter: brightness(1.2);
+        }
+
+        .arrow-up:hover {
+            border-bottom-color: var(--highlight);
+        }
+
+        .arrow-down:hover {
+            border-top-color: var(--highlight);
+        }
+
+        .arrow-up {
+            border-width: 0 1.3rem 2rem 1.3rem;
+            border-color: transparent transparent var(--black) transparent;
+            border-radius: 5px;
+        }
+
+        .arrow-down {
+            border-width: 2rem 1.3rem 0 1.3rem;
+            border-color: var(--black) transparent transparent transparent;
+            border-radius: 5px;
+        }
+
+        /* CALENDAR GRID */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        .day-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .day-header {
+            font-family: var(--font-titulo);
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--black);
+            padding: 0;
+        }
+
+        .day-header.weekend {
+            color: var(--highlight);
+        }
+
+        .time-cell {
+            border-radius: 8px;
+            min-height: 100px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .time-cell:hover {
+            background-color: var(--highlight);
+        }
+
+        .time-cell.time-cell.add-event:hover {
+            background-color: rgba(238, 117, 117, 0.027);
+        }
+
+        .time-cell.add-event {
+            flex: 1;
+            color: transparent;
+            font-size: 2rem;
+        }
+
+        .time-cell.add-event::before {
+            content: '+';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--sidebar-bg-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s;
+            color: var(--hover-black);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .time-cell.add-event:hover::before {
+            opacity: 1;
+            color: var(--highlight);
+            background-color: rgba(238, 117, 117, 0.2);
+        }
+
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .title h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .title h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: lighter;
+        }
+
+
+
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: 70px;
+                flex-direction: row;
+                padding: 10px 20px;
+                order: 2;
+                overflow-x: auto;
+            }
+
+            .sidebar-header {
+                display: none;
+            }
+
+            .bar {
+                height: 45px;
+                width: 1px;
+            }
+
+            .view-button,
+            .add-button,
+            .dark-mode-button,
+            .calendar-icon {
+                margin: 0 5px;
+                flex-shrink: 0;
+            }
+
+            .dark-mode-button {
+                margin-left: auto;
+                margin-right: 20px;
+            }
+
+            .calendar-icon {
+                margin-left: 0;
+            }
+
+            .main-content {
+                order: 1;
+                height: calc(100vh - 70px);
+            }
+        }
+        .card {
+            cursor: grab;
+        }
+
+        .card:active {
+            cursor: grabbing;
+        }
+
+        .day-column.drag-over {
+            background-color: rgba(238, 117, 117, 0.1);
+        }

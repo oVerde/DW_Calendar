@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.typekit.net/ugz5say.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karantina:wght@300;400;700&family=Pixelify+Sans:wght@400..700&family=Prata&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>Calendário Pessoal</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <button class="view-button me">ME</button>
+            <div class="bar"></div>
+            <button class="view-button">DI</button>
+            <button class="view-button">DW</button>
+            <div class="bar"></div>
+            <button class="add-button">+</button>
+            <button class="dark-mode-button">🌙</button>
+            <button class="calendar-icon">📅</button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Week</h1>
+                <div class="nav-arrows">
+                    <button class="arrow-button arrow-up"></button>
+                    <button class="arrow-button arrow-down"></button>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="day-column">
+                    <div class="day-header">Segunda</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column">
+                    <div class="day-header">Terça</div>
+
+                    <div class="time-cell card" draggable="true">
+                        <div class="title">
+                            <h1>Lorem ipsum</h1>
+                            <h2>dd/mm/aaaa</h2>
+                        </div>
+                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+                            been the industry's standard dummy text ever since</p>
+                    </div>
+
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column">
+                    <div class="day-header">Quarta</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column">
+                    <div class="day-header">Quinta</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column">
+                    <div class="day-header">Sexta</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column weekend">
+                    <div class="day-header weekend">Sábado</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+                <div class="day-column weekend">
+                    <div class="day-header weekend">Domingo</div>
+                    <div class="time-cell add-event">+</div>
+                </div>
+            </div>
+        </div>
+        <script src="js/script.js"></script>
+</body>
+
+</html>
