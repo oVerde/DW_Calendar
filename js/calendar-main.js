@@ -62,6 +62,69 @@ function fillMainWeekHeaders() {
                 <div class=\"event-hours\" style=\"color:${themeColor}\">${ev.hora ? ev.hora : ''}</div>
                 <div class=\"event-desc\" style=\"color:${themeColor}\">${descHtml}</div>
             `;
+
+            // Clique para editar/remover evento
+            evDiv.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const modal = document.getElementById('modal-evento');
+                document.getElementById('evento-dia').value = dayNum;
+                document.getElementById('evento-titulo').value = ev.titulo;
+                document.getElementById('evento-desc').value = ev.desc;
+                document.getElementById('evento-color').value = ev.color || '#222';
+                document.querySelectorAll('.color-choice').forEach(el => el.classList.remove('selected'));
+                const colorEl = document.querySelector('.color-choice[data-color="' + (ev.color || '#222') + '"]');
+                if (colorEl) colorEl.classList.add('selected');
+                modal.classList.add('active');
+
+                // Botão de eliminar evento
+                let delBtn = document.getElementById('delete-event-btn');
+                if (!delBtn) {
+                    delBtn = document.createElement('button');
+                    delBtn.id = 'delete-event-btn';
+                    delBtn.textContent = 'Eliminar';
+                    delBtn.type = 'button';
+                    delBtn.className = 'modal-evento-delete styled-title';
+                    delBtn.onclick = function() {
+                        if (confirm('Eliminar este evento?')) {
+                            eventosSemana[dayNum].splice(idxEv, 1);
+                            closeModalEvento();
+                            fillMainWeekHeaders();
+                        }
+                    };
+                    const modalContent = document.getElementById('modal-evento').querySelector('.modal-content');
+                    modalContent.appendChild(delBtn);
+                } else {
+                    delBtn.onclick = function() {
+                        if (confirm('Eliminar este evento?')) {
+                            eventosSemana[dayNum].splice(idxEv, 1);
+                            closeModalEvento();
+                            fillMainWeekHeaders();
+                        }
+                    };
+                    delBtn.style.display = 'inline-block';
+                }
+
+                // Submeter para editar evento
+                const form = document.getElementById('form-evento');
+                if (form) {
+                    form.onsubmit = function(evSubmit) {
+                        evSubmit.preventDefault();
+                        const novoTitulo = document.getElementById('evento-titulo').value;
+                        const novaDesc = document.getElementById('evento-desc').value;
+                        const novaCor = document.getElementById('evento-color').value;
+                        eventosSemana[dayNum][idxEv].titulo = novoTitulo;
+                        eventosSemana[dayNum][idxEv].desc = novaDesc;
+                        eventosSemana[dayNum][idxEv].color = novaCor;
+                        closeModalEvento();
+                        fillMainWeekHeaders();
+                        // Esconder botão eliminar
+                        if (delBtn) delBtn.style.display = 'none';
+                        // Restaurar submit padrão
+                        form.onsubmit = null;
+                        return false;
+                    };
+                }
+            });
             if (isTodo) {
                 setTimeout(() => {
                     const todoLabels = evDiv.querySelectorAll('.todo-event');

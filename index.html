@@ -22,34 +22,36 @@
 <body>
     <div id="modal-evento" class="modal-evento-overlay">
         <div class="modal-evento-box styled">
-            <button type="button" id="fechar-modal-evento" class="modal-close">&times;</button>
-            <form id="form-evento">
-                <div class="modal-evento-title-row">
-                    <input type="text" id="evento-titulo" name="titulo" placeholder="Event Title" required class="modal-evento-title styled-title" autocomplete="off">
-                </div>
-                <div class="modal-evento-type-row">
-                    <button type="button" class="modal-type-btn active" data-type="note">Note</button>
-                    <button type="button" class="modal-type-btn" data-type="todo">To Do</button>
-                </div>
-                <div class="modal-evento-calendar-row">
-                    <div id="modal-evento-calendar"></div>
-                </div>
-                <div class="modal-evento-desc-row">
-                    <textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>
-                </div>
-                <div class="modal-evento-bottom-row">
-                    <div class="modal-evento-colors">
-                        <span class="color-choice" data-color="#222">A</span>
-                        <span class="color-choice" data-color="#e6e96a" style="background:#e6e96a"></span>
-                        <span class="color-choice" data-color="#a6e96a" style="background:#a6e96a"></span>
-                        <span class="color-choice" data-color="#e96ad7" style="background:#e96ad7"></span>
+            <div class="modal-content">
+                <button type="button" id="fechar-modal-evento" class="modal-close">&times;</button>
+                <form id="form-evento">
+                    <div class="modal-evento-title-row">
+                        <input type="text" id="evento-titulo" name="titulo" placeholder="Event Title" required class="modal-evento-title styled-title" autocomplete="off">
                     </div>
-                    <input type="color" id="evento-custom-color" style="display:none;">
-                    <input type="hidden" id="evento-color" name="color" value="#222">
-                    <input type="hidden" id="evento-dia" name="dia">
-                    <button type="submit" class="modal-evento-add">Add Event</button>
-                </div>
-            </form>
+                    <div class="modal-evento-type-row">
+                        <button type="button" class="modal-type-btn active" data-type="note">Note</button>
+                        <button type="button" class="modal-type-btn" data-type="todo">To Do</button>
+                    </div>
+                    <div class="modal-evento-calendar-row">
+                        <div id="modal-evento-calendar"></div>
+                    </div>
+                    <div class="modal-evento-desc-row">
+                        <textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>
+                    </div>
+                    <div class="modal-evento-bottom-row">
+                        <div class="modal-evento-colors">
+                            <span class="color-choice" data-color="#222">A</span>
+                            <span class="color-choice" data-color="#e6e96a" style="background:#e6e96a"></span>
+                            <span class="color-choice" data-color="#a6e96a" style="background:#a6e96a"></span>
+                            <span class="color-choice" data-color="#e96ad7" style="background:#e96ad7"></span>
+                        </div>
+                        <input type="color" id="evento-custom-color" style="display:none;">
+                        <input type="hidden" id="evento-color" name="color" value="#222">
+                        <input type="hidden" id="evento-dia" name="dia">
+                        <button type="submit" class="modal-evento-add">Add Event</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     <div id="registo-overlay" class="acesso-overlay" style="display:none;">
