@@ -21,9 +21,9 @@ Este projeto consiste numa agenda pessoal digital, desenvolvida com o objetivo d
 
 ## Prints
 
-![Login-img](image.png)
-![Register](image-2.png)
-![Main-Page](image-1.png)
-![add-event](image-3.png)
-![Content](image-4.png)
-![Calendar-menu](image-5.png)
+![Login-img](imgs/image.png)
+![Register](imgs/image-2.png)
+![Main-Page](imgs/image-1.png)
+![add-event](imgs/image-3.png)
+![Content](imgs/image-4.png)
+![Calendar-menu](imgs/image-5.png)
