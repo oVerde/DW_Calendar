@@ -17,3 +17,13 @@ Este projeto consiste numa agenda pessoal digital, desenvolvida com o objetivo d
 |-----------------|----------------------------------------------------------------------------------|
 | João Verde      | Responsável pela parte estética (design, UI/UX) e pelas mecânicas básicas da app  |
 | António Simões  | Desenvolvimento da base de dados e implementação do servidor                     |
+
+
+## Prints
+
+![Login-img](image.png)
+![Register](image-2.png)
+![Main-Page](image-1.png)
+![add-event](image-3.png)
+![Content](image-4.png)
+![Calendar-menu](image-5.png)
