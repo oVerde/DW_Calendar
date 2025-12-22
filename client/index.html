@@ -8,50 +8,54 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karantina:wght@300;400;700&family=Pixelify+Sans:wght@400..700&family=Prata&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
     <title>Calendário Pessoal</title>
-        <link rel="stylesheet" href="css/core.css" />
-        <link rel="stylesheet" href="css/modal.css" />
-        <link rel="stylesheet" href="css/todo.css" />
-        <link rel="stylesheet" href="css/acesso.css" />
-        <link rel="stylesheet" href="css/calendar.css" />
-        <link rel="stylesheet" href="css/sidebar.css" />
-        <link rel="stylesheet" href="css/main-content.css" />
-        <link rel="stylesheet" href="css/calendar-grid.css" />
-        <link rel="stylesheet" href="css/responsive.css" />
+    
+    <link rel="stylesheet" href="css/core.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/todo.css" />
+    <link rel="stylesheet" href="css/acesso.css" />
+    <link rel="stylesheet" href="css/calendar.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/main-content.css" />
+    <link rel="stylesheet" href="css/calendar-grid.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
 </head>
 
 <body>
     <div id="modal-evento" class="modal-evento-overlay">
         <div class="modal-evento-box styled">
-            <button type="button" id="fechar-modal-evento" class="modal-close">&times;</button>
-            <form id="form-evento">
-                <div class="modal-evento-title-row">
-                    <input type="text" id="evento-titulo" name="titulo" placeholder="Event Title" required class="modal-evento-title styled-title" autocomplete="off">
-                </div>
-                <div class="modal-evento-type-row">
-                    <button type="button" class="modal-type-btn active" data-type="note">Note</button>
-                    <button type="button" class="modal-type-btn" data-type="todo">To Do</button>
-                </div>
-                <div class="modal-evento-calendar-row">
-                    <div id="modal-evento-calendar"></div>
-                </div>
-                <div class="modal-evento-desc-row">
-                    <textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>
-                </div>
-                <div class="modal-evento-bottom-row">
-                    <div class="modal-evento-colors">
-                        <span class="color-choice" data-color="#222">A</span>
-                        <span class="color-choice" data-color="#e6e96a" style="background:#e6e96a"></span>
-                        <span class="color-choice" data-color="#a6e96a" style="background:#a6e96a"></span>
-                        <span class="color-choice" data-color="#e96ad7" style="background:#e96ad7"></span>
+            <div class="modal-content">
+                <button type="button" id="fechar-modal-evento" class="modal-close">&times;</button>
+                <form id="form-evento">
+                    <div class="modal-evento-title-row">
+                        <input type="text" id="evento-titulo" name="titulo" placeholder="Event Title" required class="modal-evento-title styled-title" autocomplete="off">
                     </div>
-                    <input type="color" id="evento-custom-color" style="display:none;">
-                    <input type="hidden" id="evento-color" name="color" value="#222">
-                    <input type="hidden" id="evento-dia" name="dia">
-                    <button type="submit" class="modal-evento-add">Add Event</button>
-                </div>
-            </form>
+                    <div class="modal-evento-type-row">
+                        <button type="button" class="modal-type-btn active" data-type="note">Note</button>
+                        <button type="button" class="modal-type-btn" data-type="todo">To Do</button>
+                    </div>
+                    <div class="modal-evento-calendar-row">
+                        <div id="modal-evento-calendar"></div>
+                    </div>
+                    <div class="modal-evento-desc-row">
+                        <textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>
+                    </div>
+                    <div class="modal-evento-bottom-row">
+                        <div class="modal-evento-colors">
+                            <span class="color-choice" data-color="#222">A</span>
+                            <span class="color-choice" data-color="#e6e96a" style="background:#e6e96a"></span>
+                            <span class="color-choice" data-color="#a6e96a" style="background:#a6e96a"></span>
+                            <span class="color-choice" data-color="#e96ad7" style="background:#e96ad7"></span>
+                        </div>
+                        <input type="color" id="evento-custom-color" style="display:none;">
+                        <input type="hidden" id="evento-color" name="color" value="#222">
+                        <input type="hidden" id="evento-dia" name="dia">
+                        <button type="submit" class="modal-evento-add">Add Event</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
+
     <div id="registo-overlay" class="acesso-overlay" style="display:none;">
         <div class="acesso-caixa">
             <div class="acesso-lado">
@@ -75,6 +79,7 @@
             </div>
         </div>
     </div>
+
     <div id="login-overlay" class="acesso-overlay">
         <div class="acesso-caixa">
             <div class="acesso-lado">
@@ -100,6 +105,7 @@
             </div>
         </div>
     </div>
+
     <div class="container" style="display:none;" id="main-app">
         <div class="sidebar">
             <button class="view-button me">ME</button>
@@ -142,9 +148,6 @@
     <script src="js/api.js"></script>
 
     <script src="js/init.js"></script>
-</body>
-</html>
-
 </body>
 
 </html>

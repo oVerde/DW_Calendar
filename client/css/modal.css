@@ -1,3 +1,26 @@
+/* Botão de eliminar evento no modal */
+.modal-evento-delete {
+  background: var(--highlight, #ee7575);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 1.1em;
+  font-family: var(--font-titulo);
+  font-weight: bold;
+  margin-top: 18px;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: 0;
+  display: block;
+  box-shadow: 0 2px 8px #0001;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.modal-evento-delete:hover {
+  background: #d13b3b;
+  color: #fff;
+}
 .modal-evento-calendar-row {
   margin-bottom: 12px;
 }
