@@ -76,7 +76,7 @@ function fillMainWeekHeaders() {
                 if (colorEl) colorEl.classList.add('selected');
                 modal.classList.add('active');
 
-                // Botão de eliminar evento
+                // Botão de eliminar evento só aparece ao editar
                 let delBtn = document.getElementById('delete-event-btn');
                 if (!delBtn) {
                     delBtn = document.createElement('button');
@@ -84,25 +84,18 @@ function fillMainWeekHeaders() {
                     delBtn.textContent = 'Eliminar';
                     delBtn.type = 'button';
                     delBtn.className = 'modal-evento-delete styled-title';
-                    delBtn.onclick = function() {
-                        if (confirm('Eliminar este evento?')) {
-                            eventosSemana[dayNum].splice(idxEv, 1);
-                            closeModalEvento();
-                            fillMainWeekHeaders();
-                        }
-                    };
                     const modalContent = document.getElementById('modal-evento').querySelector('.modal-content');
                     modalContent.appendChild(delBtn);
-                } else {
-                    delBtn.onclick = function() {
-                        if (confirm('Eliminar este evento?')) {
-                            eventosSemana[dayNum].splice(idxEv, 1);
-                            closeModalEvento();
-                            fillMainWeekHeaders();
-                        }
-                    };
-                    delBtn.style.display = 'inline-block';
                 }
+                delBtn.style.display = 'block';
+                delBtn.onclick = function() {
+                    if (confirm('Eliminar este evento?')) {
+                        eventosSemana[dayNum].splice(idxEv, 1);
+                        closeModalEvento();
+                        fillMainWeekHeaders();
+                        delBtn.style.display = 'none';
+                    }
+                };
 
                 // Submeter para editar evento
                 const form = document.getElementById('form-evento');
@@ -117,9 +110,7 @@ function fillMainWeekHeaders() {
                         eventosSemana[dayNum][idxEv].color = novaCor;
                         closeModalEvento();
                         fillMainWeekHeaders();
-                        // Esconder botão eliminar
                         if (delBtn) delBtn.style.display = 'none';
-                        // Restaurar submit padrão
                         form.onsubmit = null;
                         return false;
                     };
@@ -196,6 +187,9 @@ function fillMainWeekHeaders() {
         addEvent.textContent = '+';
         addEvent.style.cursor = 'pointer';
         addEvent.onclick = () => openModalEvento(dayNum);
+            // Esconder botão de eliminar ao criar novo evento
+            let delBtn = document.getElementById('delete-event-btn');
+            if (delBtn) delBtn.style.display = 'none';
         dayCol.addEventListener('dragover', function(e) {
             e.preventDefault();
             dayCol.classList.add('drag-over');
