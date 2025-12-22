@@ -1,17 +1,70 @@
 const API_URL = '/api'; 
 
-const CURRENT_USER_ID = "656c75736572496431323334"; 
+let currentUserId = null; 
+
+
+async function loginBackend(email, password) {
+    try {
+        const res = await fetch(`${API_URL}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Login failed');
+        }
+
+
+        currentUserId = data.userId;
+        console.log("✅ Login Success! User ID:", currentUserId);
+        return true;
+
+    } catch (err) {
+        console.error('Login Error:', err);
+        alert('Erro no login: ' + err.message);
+        return false;
+    }
+}
+
+async function registerBackend(name, email, password) {
+    try {
+        const res = await fetch(`${API_URL}/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Registration failed');
+        }
+
+
+        currentUserId = data.userId;
+        console.log("✅ Registration Success! User ID:", currentUserId);
+        return true;
+
+    } catch (err) {
+        console.error('Register Error:', err);
+        alert('Erro no registo: ' + err.message);
+        return false;
+    }
+}
 
 
 async function fetchEventosSemana() {
-    console.log("🔄 Fetching events from Server...");
+    if (!currentUserId) return; // Don't fetch if not logged in
+
     try {
-        const res = await fetch(`${API_URL}/events?userId=${CURRENT_USER_ID}`);
+        const res = await fetch(`${API_URL}/events?userId=${currentUserId}`);
         if (!res.ok) throw new Error('Erro ao buscar eventos');
         
         const events = await res.json();
         
-
         eventosSemana = {}; 
 
         let currentMonth, currentYear;
@@ -26,7 +79,6 @@ async function fetchEventosSemana() {
 
         events.forEach(ev => {
             const dateObj = new Date(ev.date);
-
             if (dateObj.getMonth() === currentMonth && dateObj.getFullYear() === currentYear) {
                 const dia = dateObj.getDate(); 
                 if (!eventosSemana[dia]) eventosSemana[dia] = [];
@@ -41,16 +93,19 @@ async function fetchEventosSemana() {
             }
         });
         
-
         fillMainWeekHeaders();
-        console.log("✅ Events loaded!");
 
     } catch (err) { console.error('Connection Error:', err); }
 }
 
 async function adicionarEventoBackend(dataIsoString, titulo, hora, desc, color) {
+    if (!currentUserId) {
+        alert("You must be logged in!");
+        return;
+    }
+
     const payload = {
-        userId: CURRENT_USER_ID, 
+        userId: currentUserId,
         date: dataIsoString,
         title: titulo,
         time: hora || "00:00",
@@ -71,6 +126,8 @@ async function adicionarEventoBackend(dataIsoString, titulo, hora, desc, color) 
 }
 
 async function deletarEventoBackend(eventoId) {
+    if (!currentUserId) return;
+
     try {
         const res = await fetch(`${API_URL}/events`, { 
             method: 'DELETE',
