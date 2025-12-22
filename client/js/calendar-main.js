@@ -48,9 +48,9 @@ function fillMainWeekHeaders() {
                 const tasks = ev.desc.split(/\n|<br\s*\/?/).map((line, idxTask) => {
                     const checked = line.trim().startsWith('☑');
                     const text = line.replace(/^☑ |^☐ /, '');
-                    return `<li class=\"todo-event-li\"><label class=\"todo todo-event\"><input type=\"checkbox\" data-task-idx=\"${idxTask}\" ${checked ? 'checked' : ''}> <span>${text}</span></label></li>`;
+                    return `<li class="todo-event-li"><label class="todo todo-event"><input type="checkbox" data-task-idx="${idxTask}" ${checked ? 'checked' : ''}> <span>${text}</span></label></li>`;
                 }).join('');
-                descHtml = `<ul class=\"todo-list-event\">${tasks}</ul>`;
+                descHtml = `<ul class="todo-list-event">${tasks}</ul>`;
             } else {
                 descHtml = `<p>${ev.desc}</p>`;
             }
@@ -58,9 +58,9 @@ function fillMainWeekHeaders() {
             evDiv.style.color = ev.color || '#222';
             const themeColor = (ev.color && ev.color !== '#222') ? ev.color : 'var(--black, #222)';
             evDiv.innerHTML = `
-                <div class=\"title\" style=\"color:${themeColor}\">${ev.titulo}</div>
-                <div class=\"event-hours\" style=\"color:${themeColor}\">${ev.hora ? ev.hora : ''}</div>
-                <div class=\"event-desc\" style=\"color:${themeColor}\">${descHtml}</div>
+                <div class="title" style="color:${themeColor}">${ev.titulo}</div>
+                <div class="event-hours" style="color:${themeColor}">${ev.hora ? ev.hora : ''}</div>
+                <div class="event-desc" style="color:${themeColor}">${descHtml}</div>
             `;
 
             // Clique para editar/remover evento
@@ -76,7 +76,6 @@ function fillMainWeekHeaders() {
                 if (colorEl) colorEl.classList.add('selected');
                 modal.classList.add('active');
 
-                // Botão de eliminar evento só aparece ao editar
                 let delBtn = document.getElementById('delete-event-btn');
                 if (!delBtn) {
                     delBtn = document.createElement('button');
@@ -84,20 +83,24 @@ function fillMainWeekHeaders() {
                     delBtn.textContent = 'Eliminar';
                     delBtn.type = 'button';
                     delBtn.className = 'modal-evento-delete styled-title';
-                    const modalContent = document.getElementById('modal-evento').querySelector('.modal-content');
-                    modalContent.appendChild(delBtn);
+                    const modalWrapper = document.getElementById('modal-evento').querySelector('.modal-content') || document.getElementById('modal-evento').querySelector('.modal-evento-box');
+                    modalWrapper.appendChild(delBtn);
                 }
                 delBtn.style.display = 'block';
+                
                 delBtn.onclick = function() {
                     if (confirm('Eliminar este evento?')) {
-                        eventosSemana[dayNum].splice(idxEv, 1);
+                        if (ev._id) {
+                            deletarEventoBackend(ev._id);
+                        } else {
+                            eventosSemana[dayNum].splice(idxEv, 1);
+                            fillMainWeekHeaders();
+                        }
                         closeModalEvento();
-                        fillMainWeekHeaders();
                         delBtn.style.display = 'none';
                     }
                 };
 
-                // Submeter para editar evento
                 const form = document.getElementById('form-evento');
                 if (form) {
                     form.onsubmit = function(evSubmit) {
@@ -105,17 +108,23 @@ function fillMainWeekHeaders() {
                         const novoTitulo = document.getElementById('evento-titulo').value;
                         const novaDesc = document.getElementById('evento-desc').value;
                         const novaCor = document.getElementById('evento-color').value;
-                        eventosSemana[dayNum][idxEv].titulo = novoTitulo;
-                        eventosSemana[dayNum][idxEv].desc = novaDesc;
-                        eventosSemana[dayNum][idxEv].color = novaCor;
+                        
+                        if (ev._id) {
+                            deletarEventoBackend(ev._id).then(() => {
+                                const currentDate = new Date(weekYear, weekMonth, dayNum); 
+                                const dateStr = `${currentDate.getFullYear()}-${currentDate.getMonth()+1}-${currentDate.getDate()}`;
+                                adicionarEventoBackend(dateStr, novoTitulo, '', novaDesc, novaCor);
+                            });
+                        }
+                        
                         closeModalEvento();
-                        fillMainWeekHeaders();
                         if (delBtn) delBtn.style.display = 'none';
                         form.onsubmit = null;
                         return false;
                     };
                 }
             });
+
             if (isTodo) {
                 setTimeout(() => {
                     const todoLabels = evDiv.querySelectorAll('.todo-event');
@@ -187,9 +196,10 @@ function fillMainWeekHeaders() {
         addEvent.textContent = '+';
         addEvent.style.cursor = 'pointer';
         addEvent.onclick = () => openModalEvento(dayNum);
-            // Esconder botão de eliminar ao criar novo evento
-            let delBtn = document.getElementById('delete-event-btn');
-            if (delBtn) delBtn.style.display = 'none';
+
+        let delBtn = document.getElementById('delete-event-btn');
+        if (delBtn) delBtn.style.display = 'none';
+        
         dayCol.addEventListener('dragover', function(e) {
             e.preventDefault();
             dayCol.classList.add('drag-over');

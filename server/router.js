@@ -10,7 +10,7 @@ const handleRequest = async (req, res, db) => {
         const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
         const path = parsedUrl.pathname;
 
-        console.log(`➡️  Traffic: ${method} ${path}`);
+        console.log(`Traffic: ${method} ${path}`);
 
         // user routes
         if (path === '/api/register' && method === 'POST') {

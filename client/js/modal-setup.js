@@ -1,8 +1,46 @@
 // Funções de modal de evento e setup
 // Inclui openModalEvento, closeModalEvento, adicionarEvento, setupModalEvento
 
+function onSubmitCreate(e) {
+    e.preventDefault();
+    const titulo = document.getElementById('evento-titulo').value;
+    const color = document.getElementById('evento-color').value;
+    const todoBtn = document.querySelector('.modal-type-btn[data-type="todo"]');
+    const noteBtn = document.querySelector('.modal-type-btn[data-type="note"]');
+    
+    let desc = '';
+    let isTodo = todoBtn && todoBtn.classList.contains('active');
+    
+    if (isTodo) {
+        const descElem = document.getElementById('evento-desc');
+        if (descElem) desc = descElem.value;
+    } else {
+        desc = document.getElementById('evento-desc').value;
+    }
+
+    if (window.modalSelectedDays && window.modalSelectedDays.length > 0) {
+        window.modalSelectedDays.forEach(key => {
+            adicionarEventoBackend(key, titulo, '', desc, color);
+        });
+    }
+    
+    closeModalEvento();
+    document.getElementById('form-evento').reset();
+    if (noteBtn) noteBtn.click();
+}
+
+window.modalSelectedDays = [];
+let todoList = []; 
+
 function openModalEvento(dia) {
     const modal = document.getElementById('modal-evento');
+    const form = document.getElementById('form-evento');
+    
+    form.onsubmit = onSubmitCreate;
+
+    const delBtn = document.getElementById('delete-event-btn');
+    if (delBtn) delBtn.style.display = 'none';
+
     document.getElementById('evento-dia').value = dia;
     document.getElementById('evento-titulo').value = '';
     document.getElementById('evento-desc').value = '';
@@ -10,6 +48,20 @@ function openModalEvento(dia) {
     document.querySelectorAll('.color-choice').forEach(el => el.classList.remove('selected'));
     document.querySelector('.color-choice[data-color="#222"]').classList.add('selected');
     modal.classList.add('active');
+    
+    if (dia) {
+        const today = new Date();
+        let year = today.getFullYear();
+        let month = today.getMonth() + 1;
+        if (window.semanaSelecionada && typeof dia === 'number') {
+            year = semanaSelecionada.ano;
+            month = semanaSelecionada.mes + 1;
+        }
+        window.modalSelectedDays = [`${year}-${month}-${dia}`];
+    } else {
+        window.modalSelectedDays = [];
+    }
+    if (typeof renderModalCalendar === 'function') renderModalCalendar();
 }
 
 function closeModalEvento() {
@@ -17,13 +69,7 @@ function closeModalEvento() {
     modal.classList.remove('active');
 }
 
-// Mantemos esta função para uso interno se necessário, 
-// mas o botão de salvar agora chamará o backend diretamente.
-function adicionarEvento(dia, titulo, hora, desc, color) {
-    if (!eventosSemana[dia]) eventosSemana[dia] = [];
-    eventosSemana[dia].push({ titulo, hora, desc, color });
-    fillMainWeekHeaders();
-}
+let renderModalCalendar;
 
 function setupModalEvento() {
     fillMainWeekHeaders();
@@ -32,7 +78,6 @@ function setupModalEvento() {
         if (e.target === this) closeModalEvento();
     };
 
-    // Color picker logic
     document.querySelectorAll('.color-choice').forEach(el => {
         el.addEventListener('click', function() {
             document.querySelectorAll('.color-choice').forEach(c => c.classList.remove('selected'));
@@ -41,11 +86,9 @@ function setupModalEvento() {
         });
     });
 
-    // Alternar entre Note e To Do
     const noteBtn = document.querySelector('.modal-type-btn[data-type="note"]');
     const todoBtn = document.querySelector('.modal-type-btn[data-type="todo"]');
     const descRow = document.querySelector('.modal-evento-desc-row');
-    let todoList = [];
 
     function renderTodoList() {
         descRow.innerHTML = '';
@@ -84,27 +127,38 @@ function setupModalEvento() {
     noteBtn.addEventListener('click', function() {
         noteBtn.classList.add('active');
         todoBtn.classList.remove('active');
-        descRow.innerHTML = '<textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>';
+        let textVal = '';
+        if (todoList.length > 0) {
+            textVal = todoList.map(t => (t.checked ? '☑ ' : '☐ ') + t.text).join('\n');
+        }
+        descRow.innerHTML = `<textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc">${textVal}</textarea>`;
     });
+
     todoBtn.addEventListener('click', function() {
         todoBtn.classList.add('active');
         noteBtn.classList.remove('active');
-        if (todoList.length === 0) todoList.push({text:'',checked:false});
+        if (todoList.length === 0) {
+            const currentDesc = document.getElementById('evento-desc') ? document.getElementById('evento-desc').value : '';
+            if (currentDesc) {
+                todoList = currentDesc.split('\n').map(line => {
+                    let checked = line.includes('☑');
+                    let text = line.replace(/[☑☐]/g, '').trim();
+                    return { text, checked };
+                });
+            }
+            if (todoList.length === 0) todoList.push({text:'',checked:false});
+        }
         renderTodoList();
     });
     
-    // Inicializar como note
     noteBtn.classList.add('active');
     todoBtn.classList.remove('active');
     descRow.innerHTML = '<textarea id="evento-desc" name="desc" rows="4" placeholder="Descrição do evento" required class="styled-desc"></textarea>';
 
-    // Mini calendário para seleção de múltiplos dias no modal
-    let modalSelectedDays = [];
-    function renderModalCalendar() {
+    renderModalCalendar = function() {
         const container = document.getElementById('modal-evento-calendar');
         if (!container) return;
         container.innerHTML = '';
-        // Estado persistente de mês/ano do mini calendário
         if (!window.modalCalendarState) {
             const today = new Date();
             window.modalCalendarState = { month: today.getMonth(), year: today.getFullYear() };
@@ -114,7 +168,6 @@ function setupModalEvento() {
         const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
         const daysShort = ['D','S','T','Q','Q','S','S'];
         
-        // Header
         const header = document.createElement('div');
         header.className = 'modal-calendar-header';
         header.innerHTML = `
@@ -124,7 +177,6 @@ function setupModalEvento() {
         `;
         container.appendChild(header);
 
-        // Days of week
         const daysRow = document.createElement('div');
         daysRow.className = 'modal-calendar-days-row';
         daysShort.forEach((day, idx) => {
@@ -142,11 +194,11 @@ function setupModalEvento() {
                         newSelected.push(key);
                     }
                 }
-                const allSelected = newSelected.every(k => modalSelectedDays.includes(k));
+                const allSelected = newSelected.every(k => window.modalSelectedDays.includes(k));
                 if (allSelected) {
-                    modalSelectedDays = modalSelectedDays.filter(k => !newSelected.includes(k));
+                    window.modalSelectedDays = window.modalSelectedDays.filter(k => !newSelected.includes(k));
                 } else {
-                    modalSelectedDays = Array.from(new Set([...modalSelectedDays, ...newSelected]));
+                    window.modalSelectedDays = Array.from(new Set([...window.modalSelectedDays, ...newSelected]));
                 }
                 renderModalCalendar();
             };
@@ -154,7 +206,6 @@ function setupModalEvento() {
         });
         container.appendChild(daysRow);
 
-        // Days grid
         const firstDay = new Date(currentYear, currentMonth, 1);
         const lastDay = new Date(currentYear, currentMonth + 1, 0);
         const startDay = firstDay.getDay();
@@ -171,14 +222,15 @@ function setupModalEvento() {
             dayBtn.className = 'modal-calendar-day';
             dayBtn.textContent = d;
             const key = `${currentYear}-${currentMonth+1}-${d}`;
-            if (modalSelectedDays.includes(key)) {
+            if (window.modalSelectedDays.includes(key)) {
                 dayBtn.classList.add('modal-calendar-day-selected');
             }
-            dayBtn.onclick = () => {
-                if (modalSelectedDays.includes(key)) {
-                    modalSelectedDays = modalSelectedDays.filter(k => k !== key);
+            dayBtn.onclick = (e) => {
+                e.preventDefault(); 
+                if (window.modalSelectedDays.includes(key)) {
+                    window.modalSelectedDays = window.modalSelectedDays.filter(k => k !== key);
                 } else {
-                    modalSelectedDays.push(key);
+                    window.modalSelectedDays.push(key);
                 }
                 renderModalCalendar();
             };
@@ -186,78 +238,21 @@ function setupModalEvento() {
         }
         container.appendChild(grid);
 
-        // Navegação
-        header.querySelector('.modal-calendar-prev').onclick = () => {
-            if (currentMonth === 0) {
-                currentMonth = 11;
-                currentYear--;
-            } else {
-                currentMonth--;
-            }
+        header.querySelector('.modal-calendar-prev').onclick = (e) => {
+            e.preventDefault();
+            if (currentMonth === 0) { currentMonth = 11; currentYear--; } else { currentMonth--; }
             window.modalCalendarState.month = currentMonth;
             window.modalCalendarState.year = currentYear;
             renderModalCalendar();
         };
-        header.querySelector('.modal-calendar-next').onclick = () => {
-            if (currentMonth === 11) {
-                currentMonth = 0;
-                currentYear++;
-            } else {
-                currentMonth++;
-            }
+        header.querySelector('.modal-calendar-next').onclick = (e) => {
+            e.preventDefault();
+            if (currentMonth === 11) { currentMonth = 0; currentYear++; } else { currentMonth++; }
             window.modalCalendarState.month = currentMonth;
             window.modalCalendarState.year = currentYear;
             renderModalCalendar();
         };
-    }
-
-    // Ao abrir o modal, resetar seleção de dias e renderizar calendário
-    const oldOpenModalEvento = openModalEvento;
-    openModalEvento = function(dia) {
-        if (dia) {
-            const today = new Date();
-            let year = today.getFullYear();
-            let month = today.getMonth() + 1;
-            if (window.semanaSelecionada && typeof dia === 'number') {
-                year = semanaSelecionada.ano;
-                month = semanaSelecionada.mes + 1;
-            }
-            modalSelectedDays = [`${year}-${month}-${dia}`];
-        } else {
-            modalSelectedDays = [];
-        }
-        oldOpenModalEvento(dia);
-        renderModalCalendar();
     };
 
-    // ===========================================
-    //  AQUI ESTÁ A MUDANÇA CRÍTICA PARA O BACKEND
-    // ===========================================
-    document.getElementById('form-evento').onsubmit = function(e) {
-        e.preventDefault();
-        const titulo = document.getElementById('evento-titulo').value;
-        const color = document.getElementById('evento-color').value;
-        let desc = '';
-        let isTodo = todoBtn.classList.contains('active');
-        
-        if (isTodo) {
-            desc = todoList.map(item => (item.checked ? '☑ ' : '☐ ') + item.text).join('\n');
-        } else {
-            desc = document.getElementById('evento-desc').value;
-        }
-
-        // Se houver dias selecionados, salvar via API
-        if (modalSelectedDays.length > 0) {
-            modalSelectedDays.forEach(key => {
-                // 'key' já é a string "YYYY-MM-DD" necessária
-                // Chama a função do api.js
-                adicionarEventoBackend(key, titulo, '', desc, color);
-            });
-        }
-        
-        closeModalEvento();
-        this.reset();
-        noteBtn.click();
-        todoList = [];
-    };
+    document.getElementById('form-evento').onsubmit = onSubmitCreate;
 }
