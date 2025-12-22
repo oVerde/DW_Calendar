@@ -7,11 +7,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnUp = qs('.arrow-button.arrow-up');
     const btnDown = qs('.arrow-button.arrow-down');
     const formLogin = qs('#form-login');
-
     if (loginOverlay) loginOverlay.style.display = '';
     if (registoOverlay) registoOverlay.style.display = 'none';
     if (mainApp) mainApp.style.display = 'none';
-
     if (formLogin) {
         formLogin.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -19,10 +17,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (mainApp) mainApp.style.display = '';
         });
     }
-
     if (btnUp) btnUp.addEventListener('click', () => navegarSemana(-7));
     if (btnDown) btnDown.addEventListener('click', () => navegarSemana(7));
-
     fillMainWeekHeaders();
     renderCalendarWidget('calendar-widget');
     setupModalEvento();
